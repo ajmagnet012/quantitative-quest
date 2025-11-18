@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forecasting - Descriptive Stats Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+        integrity="sha512-pQ4VgjpWzX1cbRAeO9jv+M0m+vIpCJKou/pZrH3zJ0EY7r9nswBHzbKxK4/2yT+U9d15fQ9k5sHuFzjrJfZcKA==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Hamburger -->
+  <div class="hamburger">&#9776;</div>
+
+  <!-- Side Navigation Panel -->
+  <div class="side-nav">
+    <span class="close-btn">&times;</span>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="central.html"><i class="fas fa-calculator"></i> Central Tendency</a>
+    <a href="variability.html"><i class="fas fa-chart-bar"></i> Variability</a>
+    <a href="correlation.html"><i class="fas fa-project-diagram"></i> Correlation & Regression</a>
+    <a href="forecast.html"><i class="fas fa-chart-line"></i> Forecasting</a>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Forecasting</h1>
+      <p>Predict future Y values and calculate n-day moving averages.</p>
+    </div>
+
+    <!-- Fireflies -->
+    <div class="fireflies">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="input-card">
+      <label for="x-values">Enter X values (space or comma separated):</label>
+      <input type="text" id="x-values" placeholder="e.g. 1 2 3 4 5">
+
+      <label for="y-values">Enter Y values (same length as X):</label>
+      <input type="text" id="y-values" placeholder="e.g. 2 4 5 4 5">
+
+      <label for="forecast-x">Enter X value to forecast Y:</label>
+      <input type="text" id="forecast-x" placeholder="e.g. 6">
+
+      <button id="compute-btn" class="btn">Compute Regression Forecast</button>
+
+      <div style="margin-top:20px; border-top:1px solid #ccc; padding-top:12px;">
+        <h3>Moving Average Forecast</h3>
+        <label>Enter n for n-day moving average:</label>
+        <input type="number" id="ma-days" value="3" min="1" style="width:60px;">
+        <button id="compute-ma" class="btn">Compute Moving Average</button>
+        <pre id="ma-output">Results will appear here...</pre>
+      </div>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <h2>Results</h2>
+      <pre id="results-output">Your forecast will appear here...</pre>
+      <div id="interpretation"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; BSIS 3A Descriptive Stats Quest | Designed by The Provids</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Hamburger Menu
+    const hamburger = document.querySelector('.hamburger');
+    const sideNav = document.querySelector('.side-nav');
+    const overlay = document.querySelector('.overlay');
+    const closeBtn = document.querySelector('.side-nav .close-btn');
+
+    hamburger.addEventListener('click', () => {
+      sideNav.style.width = '250px';
+      overlay.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sideNav.style.width = '0';
+      overlay.classList.remove('active');
+    });
+
+    overlay.addEventListener('click', () => {
+      sideNav.style.width = '0';
+      overlay.classList.remove('active');
+    });
+  </script>
+
+  <!-- Optional: forecast.js for regression/moving average -->
+  <script src="forecast.js"></script>
+</body>
+</html>

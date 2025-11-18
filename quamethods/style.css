@@ -1,0 +1,435 @@
+/* --------------------------------------------------
+   RESET
+-------------------------------------------------- */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body, html {
+  height:100%;
+  font-family: 'Poppins', sans-serif;
+  background: url("magicforest.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* --------------------------------------------------
+   HERO SECTION
+-------------------------------------------------- */
+.hero {
+  height: 100vh;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  position: relative;
+}
+
+/* overlay to make hero text readable */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------
+   HOME PAGE CARDS (top 4)
+-------------------------------------------------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  display: inline-block;
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  padding: 25px 40px;
+  border-radius: 16px;
+  font-weight: 600;
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* --------------------------------------------------
+   MAIN CONTAINER WITH FADE OVERLAY
+-------------------------------------------------- */
+.main-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* soft fade behind cards */
+.main-container::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 100px);
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: -1;
+  border-radius: 20px;
+}
+
+/* --------------------------------------------------
+   GLASSMORPHISM CALCULATOR CARDS
+-------------------------------------------------- */
+.input-card, .result-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle forest texture */
+.input-card::before, .result-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:url("magicforest.jpg") repeat;
+  opacity:0.07;
+  z-index:0;
+}
+
+.input-card *, .result-card * {
+  position: relative;
+  z-index: 1;
+}
+
+.input-card:hover, .result-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.4);
+}
+
+/* --------------------------------------------------
+   TEXT & INPUT STYLING
+-------------------------------------------------- */
+.input-card label {
+  display:block;
+  font-weight:600;
+  margin:15px 0 5px;
+  color:#fff;
+}
+
+.input-card input {
+  width:100%;
+  padding:12px 10px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+}
+
+.input-card input::placeholder {
+  color:rgba(255,255,255,0.6);
+}
+
+/* button */
+.input-card button {
+  margin-top:20px;
+  padding:12px 20px;
+  font-size:1rem;
+  font-weight:600;
+  color:#fff;
+  background:linear-gradient(135deg,#6a11cb,#2575fc);
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.input-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* --------------------------------------------------
+   RESULTS
+-------------------------------------------------- */
+.result-card pre {
+  background: rgba(0,0,0,0.25);
+  padding: 15px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+#interpretation {
+  margin-top: 15px;
+  font-style: italic;
+  color: #eee;
+}
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+footer {
+  text-align:center;
+  padding:15px 10px;
+  font-size:0.9rem;
+  color:#eee;
+  background:#111;
+}
+
+/* --------------------------------------------------
+   HAMBURGER & SIDE NAV
+-------------------------------------------------- */
+.hamburger {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1001;
+  color: #fff;
+}
+
+.hamburger:hover {
+  color: #ffd700;
+}
+
+.side-nav {
+  height:100%;
+  width:0;
+  position:fixed;
+  z-index:200;
+  top:0; left:0;
+  background:rgba(0,0,0,0.7);
+  overflow-x:hidden;
+  padding-top:60px;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.4);
+  transition: width .4s cubic-bezier(0.68,-0.55,0.265,1.55);
+}
+
+.side-nav a {
+  padding:10px 24px;
+  text-decoration:none;
+  font-size:18px;
+  color:#fff;
+  display:block;
+  transition:0.2s;
+}
+
+.side-nav a:hover {
+  background:rgba(255,215,0,0.25);
+  color:#ffd700;
+}
+
+.side-nav a.active {
+  background:#444;
+  font-weight:bold;
+  padding-left:40px;
+  border-left:4px solid #ffd700;
+}
+
+.side-nav .close-btn {
+  position:absolute;
+  top:10px; right:18px;
+  font-size:28px;
+  color:#fff;
+}
+
+.side-nav .close-btn:hover { color:#ffd700; }
+
+/* overlay */
+.overlay {
+  position:fixed;
+  display:none;
+  width:100%; height:100%;
+  top:0; left:0;
+  background:rgba(0,0,0,0.4);
+  z-index:100;
+}
+
+.overlay.active { display:block; }
+
+/* ============================
+   FOG + FLOATING PARTICLES FIX
+   (Linked to .hero instead of body)
+   ============================ */
+
+/* Fog layer */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url('magicforest.jpg') center/cover no-repeat;
+    opacity: 0.12;
+    filter: blur(20px);
+    animation: fogMove 35s linear infinite;
+    z-index: 1;
+}
+
+/* Light particles */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.6) 2px, transparent 3px);
+    background-size: 3px 3px;
+    opacity: 0.18;
+    animation: particlesFloat 10s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+/* Smooth fog drifting */
+@keyframes fogMove {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(40px) translateY(-15px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+/* Floating dust movement */
+@keyframes particlesFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-40px) scale(1.03); }
+}
+
+/* Keep hero text above effects */
+.hero-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* ============================================
+   FIRELIES
+   Small glowing dots floating randomly
+============================================ */
+.hero .fireflies {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3; /* above fog & particles, below text */
+}
+
+.hero .fireflies span {
+  position: absolute;
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 150, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 255, 150, 0.8);
+  animation: firefly 6s linear infinite;
+  opacity: 0;
+}
+
+/* Random positions for multiple fireflies */
+.hero .fireflies span:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.hero .fireflies span:nth-child(2) { top: 40%; left: 70%; animation-delay: 1s; }
+.hero .fireflies span:nth-child(3) { top: 60%; left: 30%; animation-delay: 2s; }
+.hero .fireflies span:nth-child(4) { top: 80%; left: 50%; animation-delay: 3s; }
+.hero .fireflies span:nth-child(5) { top: 10%; left: 80%; animation-delay: 4s; }
+
+/* Firefly floating & flickering animation */
+@keyframes firefly {
+  0% { transform: translate(0,0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(30px, -20px) scale(1.3); opacity: 0.8; }
+  70% { transform: translate(-20px, 10px) scale(1.1); opacity: 0.6; }
+  100% { transform: translate(0,0) scale(1); opacity: 0; }
+}
+
+
+/* ============================================
+   ANIMATED GRADIENT BORDERS
+============================================ */
+.input-card, .result-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.input-card::after, .result-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* border thickness */
+  border-radius: 16px;
+  background: linear-gradient(
+    130deg,
+    rgba(255,215,0,0.8),
+    rgba(147,112,219,0.7),
+    rgba(0,191,255,0.7),
+    rgba(255,105,180,0.7),
+    rgba(255,215,0,0.8)
+  );
+  background-size: 300% 300%;
+  animation: borderGlow 6s ease infinite;
+
+  /* FIX FOR WARNING */
+  -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+  mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+
+  /* Ensures the border is hollow */
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

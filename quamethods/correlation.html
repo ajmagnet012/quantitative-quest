@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correlation & Regression - Descriptive Stats Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hamburger Menu -->
+<div id="hamburger" class="hamburger">
+  &#9776;
+</div>
+
+<!-- Side Navigation Panel -->
+<div id="side-nav" class="side-nav">
+  <a href="javascript:void(0)" class="close-btn" id="close-nav">&times;</a>
+  <a href="index.html">Home</a>
+  <a href="central.html">Central Tendency</a>
+  <a href="variability.html">Variability</a>
+  <a href="correlation.html">Correlation & Regression</a>
+  <a href="forecast.html">Forecasting</a>
+</div>
+
+<!-- Optional overlay to dim the background -->
+<div id="overlay" class="overlay"></div>
+
+    <header class="hero">
+    <div class="hero-content">
+      <h1>Correlation & Regression</h1>
+      <p>Compute Pearson correlation coefficient and simple linear regression with interpretation.</p>
+    </div>
+     <div class="fireflies">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+  </header>
+
+  <main class="main-container">
+    <div class="input-card">
+      <label for="x-values">Enter X values (space or comma separated):</label>
+      <input type="text" id="x-values" placeholder="e.g. 1 2 3 4 5">
+
+      <label for="y-values">Enter Y values (same length as X):</label>
+      <input type="text" id="y-values" placeholder="e.g. 2 4 5 4 5">
+
+      <button id="compute-btn">Compute</button>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <h2>Results</h2>
+      <pre id="results-output">Your results will appear here...</pre>
+      <div id="interpretation"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; BSIS 3A Descriptive Stats Quest | Designed by The Provids</p>
+  </footer>
+
+  <script src="correlation.js"></script>
+</body>
+</html>
